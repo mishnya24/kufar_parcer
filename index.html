@@ -1,333 +1,1793 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta name="referrer" content="no-referrer" />
-    <title>Kufar Radar — Настройки поиска</title>
-    <link rel="stylesheet" href="app.css" />
-    <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script defer src="app.js"></script>
-  </head>
-  <body>
-    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <symbol id="radar" viewBox="0 0 24 24">
-          <path
-            d="M20.6 8A9.5 9.5 0 1 1 16 3.4M17.4 11a5.5 5.5 0 1 1-4.5-4.4M12 12l9-9"
-          />
-          <circle cx="12" cy="12" r="1.3" fill="currentColor" />
-        </symbol>
-        <symbol id="moon" viewBox="0 0 24 24">
-          <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
-        </symbol>
-        <symbol id="sun" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="4" />
-          <path
-            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
-          />
-        </symbol>
-        <symbol id="help" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9.5" />
-          <path d="M9.3 9a2.8 2.8 0 1 1 4.5 2.3Q12 12.4 12 14m0 3h.01" />
-        </symbol>
-        <symbol id="undo" viewBox="0 0 24 24">
-          <path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" />
-        </symbol>
-        <symbol id="pin" viewBox="0 0 24 24">
-          <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
-          <circle cx="12" cy="10" r="2.8" />
-        </symbol>
-        <symbol id="grid" viewBox="0 0 24 24">
-          <rect x="3" y="3" width="7" height="7" rx="2" />
-          <rect x="14" y="3" width="7" height="7" rx="2" />
-          <rect x="3" y="14" width="7" height="7" rx="2" />
-          <rect x="14" y="14" width="7" height="7" rx="2" />
-        </symbol>
-        <symbol id="tag" viewBox="0 0 24 24">
-          <path d="M3 4q0-1 1-1h8l9 9q1 1 0 2l-7 7q-1 1-2 0l-9-9Z" />
-          <circle cx="8" cy="8" r="1" />
-        </symbol>
-        <symbol id="search" viewBox="0 0 24 24">
-          <circle cx="10.5" cy="10.5" r="7.5" />
-          <path d="m16 16 5 5" />
-        </symbol>
-        <symbol id="filter" viewBox="0 0 24 24">
-          <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
-          <circle cx="9.5" cy="7" r="2.5" />
-          <circle cx="14.5" cy="17" r="2.5" />
-        </symbol>
-        <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
-        <symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
-        <symbol id="plus" viewBox="0 0 24 24">
-          <path d="M12 5v14M5 12h14" />
-        </symbol>
-        <symbol id="plane" viewBox="0 0 24 24">
-          <path
-            stroke="none"
-            fill="currentColor"
-            d="M2 11 21 3q2-.8 1.6 1.5l-3.1 15q-.4 2-2.1 1l-6-4.5q-.9-.6.1-1.6l6.6-6.6c.5-.6 0-.8-.6-.4L8 13.5q-.9.6-2 .2l-4-1.2q-1.8-.6 0-1.5"
-          />
-        </symbol>
-        <symbol id="fire" viewBox="0 0 24 24">
-          <path
-            fill="#ff6c26"
-            stroke="none"
-            d="M10 1Q21 7 21 14A9 9 0 1 1 3 14Q3 10 7 7Q6 11 9 11Q13 9 10 1"
-          />
-          <path
-            fill="#ffc533"
-            stroke="none"
-            d="M13 11Q21 20 12 23Q4 22 10 15V18Q14 16 13 11"
-          />
-        </symbol>
-        <symbol id="bars" viewBox="0 0 24 24">
-          <path stroke="#24b780" stroke-width="5" d="M5 20v-8" />
-          <path stroke="#2486f9" stroke-width="5" d="M12 20V4" />
-          <path stroke="#ef745c" stroke-width="5" d="M19 20V9" />
-        </symbol>
-        <symbol id="call" viewBox="0 0 24 24">
-          <path
-            fill="#47556a"
-            stroke="none"
-            d="M4 2h4l3 6-3 3q2 4 6 6l3-3 6 3v3q-1 5-9 1Q5 17 2 7q-1-4 2-5"
-          />
-        </symbol>
-        <symbol id="person" viewBox="0 0 24 24">
-          <circle cx="12" cy="7" r="5" />
-          <path d="M3 21q0-8 9-8t9 8Z" />
-        </symbol>
-        <symbol id="star" viewBox="0 0 24 24">
-          <path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z" />
-        </symbol>
-      </defs>
-    </svg>
-    <header>
-      <nav>
-        <span class="brand"
-          ><i
-            ><svg><use href="#radar" /></svg></i
-          >Kufar Radar</span
-        ><button id="theme" aria-label="Сменить тему">
-          <svg><use href="#moon" /></svg></button
-        ><button id="faq">
-          <svg><use href="#help" /></svg>Помощь
-        </button>
-      </nav>
-    </header>
-    <main>
-      <div class="intro">
-        <div>
-          <h1>Настройки поиска</h1>
-          <p>Настройте фильтры для отслеживания объявлений на Куфаре</p>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>Настройки</title>
+        <script src="https://telegram.org/js/telegram-web-app.js"></script>
+        <style>
+            :root {
+                --tg-theme-bg-color: #ffffff;
+                --tg-theme-secondary-bg-color: #f4f4f5;
+                --tg-theme-text-color: #0f0f10;
+                --tg-theme-hint-color: #8e8e93;
+                --tg-theme-link-color: #2481cc;
+                --tg-theme-button-color: #2481cc;
+                --tg-theme-button-text-color: #ffffff;
+                --tg-theme-destructive-text-color: #ff3b30;
+
+                --accent-success: #34c759;
+                --accent-danger: #ff3b30;
+                --accent-success-bg: rgba(52, 199, 89, 0.12);
+                --accent-danger-bg: rgba(255, 59, 48, 0.12);
+
+                --card-bg: #ffffff;
+
+                --radius-lg: 18px;
+                --radius-md: 14px;
+                --radius-sm: 10px;
+                --radius-pill: 999px;
+
+                --gap-xs: 6px;
+                --gap-sm: 10px;
+                --gap-md: 14px;
+                --gap-lg: 20px;
+
+                --ease-native: cubic-bezier(0.2, 0.8, 0.2, 1);
+                --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+                --dur-fast: 0.15s;
+                --dur-mid: 0.25s;
+
+                --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.05);
+                --shadow-card-active: 0 1px 1px rgba(0, 0, 0, 0.04);
+                --shadow-elevated: 0 8px 24px rgba(36, 129, 204, 0.28), 0 2px 6px rgba(0, 0, 0, 0.08);
+                --border-hairline: rgba(127, 127, 127, 0.14);
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --tg-theme-bg-color: #0e0e10;
+                    --tg-theme-secondary-bg-color: #1c1c1f;
+                    --tg-theme-text-color: #f5f5f7;
+                    --tg-theme-hint-color: #8d8d93;
+                    --tg-theme-link-color: #6ab7ff;
+                    --tg-theme-button-color: #2f8ff0;
+                    --tg-theme-button-text-color: #ffffff;
+                    --card-bg: #1c1c1f;
+                    --border-hairline: rgba(255, 255, 255, 0.08);
+                    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 20px rgba(0, 0, 0, 0.35);
+                    --shadow-elevated: 0 10px 26px rgba(47, 143, 240, 0.35), 0 2px 8px rgba(0, 0, 0, 0.4);
+                    --accent-danger-bg: rgba(255, 59, 48, 0.2);
+                }
+            }
+
+            * {
+                box-sizing: border-box;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            html {
+                -webkit-text-size-adjust: 100%;
+            }
+
+            body {
+                margin: 0;
+                padding: 16px 16px 32px 16px;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background-color: var(--tg-theme-bg-color);
+                color: var(--tg-theme-text-color);
+                -webkit-font-smoothing: antialiased;
+                -webkit-tap-highlight-color: transparent;
+                -webkit-user-select: none;
+                user-select: none;
+                transition: background-color var(--dur-mid) var(--ease-native), color var(--dur-mid) var(--ease-native);
+            }
+
+            h1 {
+                font-size: 24px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                margin: 6px 0 6px 0;
+            }
+
+            h2 {
+                font-size: 19px;
+                font-weight: 700;
+                letter-spacing: -0.01em;
+                margin: 2px 0 16px 0;
+            }
+
+            p {
+                color: var(--tg-theme-hint-color);
+                font-size: 14px;
+                line-height: 1.4;
+                margin: 0 0 18px 0;
+            }
+
+
+            button {
+                width: 100%;
+                padding: 14px 16px;
+                font-size: 15px;
+                font-weight: 500;
+                font-family: inherit;
+                border: none;
+                border-radius: var(--radius-md);
+                background-color: var(--card-bg);
+                color: var(--tg-theme-text-color);
+                cursor: pointer;
+                text-align: left;
+                box-sizing: border-box;
+                box-shadow: var(--shadow-card);
+                transition:
+                    transform var(--dur-fast) var(--ease-native),
+                    opacity var(--dur-fast) var(--ease-native),
+                    box-shadow var(--dur-fast) var(--ease-native),
+                    background-color var(--dur-fast) var(--ease-native);
+                margin-bottom: 8px;
+                -webkit-tap-highlight-color: transparent;
+                -webkit-user-select: none;
+                user-select: none;
+            }
+
+            @media (hover: hover) {
+                button:hover {
+                    transform: translateY(-1px);
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05), 0 8px 20px rgba(0, 0, 0, 0.07);
+                }
+            }
+
+            button:active {
+                opacity: 0.75;
+                transform: scale(0.98);
+                box-shadow: var(--shadow-card-active);
+            }
+
+
+            #main-screen > div.main-list {
+                background-color: var(--card-bg);
+                border-radius: var(--radius-lg);
+                box-shadow: var(--shadow-card);
+                overflow: hidden;
+                margin-bottom: 18px;
+                padding: 0;
+            }
+
+            .main-list button {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                width: 100%;
+                margin: 0;
+                padding: 14px 16px;
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
+                border-bottom: 1px solid var(--border-hairline);
+                font-weight: 500;
+            }
+
+            .main-list button:last-child {
+                border-bottom: none;
+            }
+
+            @media (hover: hover) {
+                .main-list button:hover {
+                    transform: none;
+                    background-color: color-mix(in srgb, var(--tg-theme-button-color) 6%, transparent);
+                    box-shadow: none;
+                }
+            }
+
+            .main-list button:active {
+                opacity: 1;
+                transform: none;
+                background-color: color-mix(in srgb, var(--tg-theme-button-color) 12%, transparent);
+                box-shadow: none;
+            }
+
+            .row-icon {
+                flex: 0 0 auto;
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 17px;
+                border-radius: 9px;
+                background-color: color-mix(in srgb, var(--tg-theme-button-color) 14%, transparent);
+            }
+
+            .row-label {
+                flex: 1 1 auto;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .row-chevron {
+                flex: 0 0 auto;
+                font-size: 19px;
+                font-weight: 500;
+                color: var(--tg-theme-hint-color);
+            }
+
+            /* ---------- Back button ---------- */
+
+            .btn-back {
+                width: auto;
+                display: inline-flex;
+                align-items: center;
+                gap: 2px;
+                padding: 6px 4px 6px 0;
+                margin-bottom: 12px;
+                font-size: 15px;
+                color: var(--tg-theme-link-color);
+                background: transparent;
+                font-weight: 500;
+                box-shadow: none;
+            }
+
+            @media (hover: hover) {
+                .btn-back:hover {
+                    transform: translateY(0);
+                    box-shadow: none;
+                    opacity: 0.8;
+                }
+            }
+
+            .btn-back:active {
+                opacity: 0.5;
+                transform: scale(0.97);
+                box-shadow: none;
+            }
+
+            /* ---------- Danger / Start buttons ---------- */
+
+            .btn-danger {
+                color: var(--accent-danger);
+                background-color: var(--accent-danger-bg);
+                text-align: center;
+                box-shadow: none;
+                font-weight: 600;
+            }
+
+            .btn-danger:active {
+                background-color: var(--accent-danger-bg);
+                opacity: 0.6;
+            }
+
+            .btn-start {
+                background-color: var(--accent-success) !important;
+                color: #ffffff !important;
+                text-align: center;
+                font-weight: 700;
+                font-size: 16px;
+                padding: 16px;
+                box-shadow: 0 6px 18px rgba(52, 199, 89, 0.35);
+                position: sticky;
+                bottom: 12px;
+                z-index: 5;
+                margin-top: 4px;
+            }
+
+            .btn-start:active {
+                opacity: 1;
+                transform: scale(0.98);
+                box-shadow: 0 3px 10px rgba(52, 199, 89, 0.3);
+            }
+
+            details {
+                background-color: var(--card-bg);
+                border-radius: var(--radius-md);
+                padding: 13px 16px;
+                margin-bottom: 8px;
+                box-sizing: border-box;
+                box-shadow: var(--shadow-card);
+                transition: box-shadow var(--dur-fast) var(--ease-native);
+            }
+
+            details[open] {
+                box-shadow: var(--shadow-card-active);
+            }
+
+            summary {
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+                outline: none;
+                list-style: none;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                -webkit-tap-highlight-color: transparent;
+                -webkit-user-select: none;
+                user-select: none;
+                transition: opacity var(--dur-fast) var(--ease-native);
+            }
+
+            summary:active {
+                opacity: 0.6;
+            }
+
+            summary::-webkit-details-marker {
+                display: none;
+            }
+
+            summary::before {
+                content: '';
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background-color: var(--tg-theme-button-color);
+                margin-right: -2px;
+                opacity: 0;
+                transform: scale(0.4);
+                transition: opacity var(--dur-fast) var(--ease-native), transform var(--dur-fast) var(--ease-native);
+            }
+
+            details:has(input:checked) summary::before {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            summary::after {
+                content: '›';
+                font-size: 20px;
+                font-weight: 500;
+                color: var(--tg-theme-hint-color);
+                transition: transform var(--dur-mid) var(--ease-native);
+                margin-left: auto;
+            }
+
+            details[open] summary::after {
+                transform: rotate(90deg);
+            }
+
+            details > div {
+                margin-top: 12px;
+                padding-top: 10px;
+                border-top: 1px solid var(--border-hairline);
+                display: flex;
+                flex-direction: column;
+                gap: 11px;
+            }
+
+
+            label {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 15px;
+                cursor: pointer;
+                line-height: 1.3;
+                -webkit-tap-highlight-color: transparent;
+                -webkit-user-select: none;
+                user-select: none;
+                transition: opacity var(--dur-fast) var(--ease-native);
+            }
+
+            label:active {
+                opacity: 0.6;
+            }
+
+            input[type="checkbox"] {
+                appearance: none;
+                -webkit-appearance: none;
+                width: 22px;
+                height: 22px;
+                min-width: 22px;
+                border-radius: 7px;
+                border: 1.5px solid var(--border-hairline);
+                background-color: var(--tg-theme-bg-color);
+                accent-color: var(--tg-theme-button-color);
+                cursor: pointer;
+                position: relative;
+                transition:
+                    background-color var(--dur-fast) var(--ease-native),
+                    border-color var(--dur-fast) var(--ease-native),
+                    transform var(--dur-mid) var(--ease-spring);
+            }
+
+            input[type="checkbox"]:checked {
+                background-color: var(--tg-theme-button-color);
+                border-color: var(--tg-theme-button-color);
+            }
+
+            input[type="checkbox"]:checked::after {
+                content: '';
+                position: absolute;
+                left: 7px;
+                top: 3px;
+                width: 5px;
+                height: 10px;
+                border: solid var(--tg-theme-button-text-color);
+                border-width: 0 2px 2px 0;
+                transform: rotate(45deg) scale(1);
+                animation: checkPop var(--dur-mid) var(--ease-spring);
+            }
+
+            @keyframes checkPop {
+                from { transform: rotate(45deg) scale(0.4); opacity: 0; }
+                to { transform: rotate(45deg) scale(1); opacity: 1; }
+            }
+
+            input[type="checkbox"]:active {
+                transform: scale(0.9);
+            }
+
+            #regions-screen > div > label > input[type="checkbox"],
+            #categories-screen > div > label > input[type="checkbox"],
+            details > div > label:first-child > input[type="checkbox"],
+            /* #ai-filter {
+                appearance: none;
+                -webkit-appearance: none;
+                width: 46px;
+                height: 27px;
+                min-width: 46px;
+                border-radius: var(--radius-pill);
+                border: none;
+                background-color: var(--border-hairline);
+                position: relative;
+                cursor: pointer;
+                transition: background-color var(--dur-mid) var(--ease-native);
+            }*/
+
+            #regions-screen > div > label > input[type="checkbox"]::after,
+            #categories-screen > div > label > input[type="checkbox"]::after,
+            details > div > label:first-child > input[type="checkbox"]::after,
+            /*#ai-filter::after {
+                content: '';
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                width: 23px;
+                height: 23px;
+                border-radius: 50%;
+                background-color: #ffffff;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+                transition: transform var(--dur-mid) var(--ease-spring);
+                border: none;
+                animation: none;
+            }*/
+
+            #regions-screen > div > label > input[type="checkbox"]:checked,
+            #categories-screen > div > label > input[type="checkbox"]:checked,
+            details > div > label:first-child > input[type="checkbox"]:checked,
+            /*#ai-filter:checked {
+                background-color: var(--accent-success);
+                border-color: transparent;
+            }*/
+
+            #regions-screen > div > label > input[type="checkbox"]:checked::after,
+            #categories-screen > div > label > input[type="checkbox"]:checked::after,
+            details > div > label:first-child > input[type="checkbox"]:checked::after,
+            /*#ai-filter:checked::after {
+                transform: translateX(19px);
+            }*/
+
+            #regions-screen > div > label > input[type="checkbox"]:active,
+            #categories-screen > div > label > input[type="checkbox"]:active,
+            details > div > label:first-child > input[type="checkbox"]:active,
+            /*#ai-filter:active {
+                transform: none;
+            }*/
+
+            /* First label (master row) inside details gets a touch more weight */
+            details > div > label:first-child {
+                font-weight: 600;
+            }
+
+
+            input[type="text"] {
+                width: 100%;
+                padding: 13px 14px 13px 42px;
+                border: 1.5px solid var(--border-hairline);
+                border-radius: var(--radius-sm);
+                background-color: var(--tg-theme-secondary-bg-color);
+                background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: 14px center;
+                background-size: 17px 17px;
+                color: var(--tg-theme-text-color);
+                box-sizing: border-box;
+                font-size: 15px;
+                font-family: inherit;
+                outline: none;
+                margin-bottom: 10px;
+                -webkit-user-select: text;
+                user-select: text;
+                transition: border-color var(--dur-fast) var(--ease-native), box-shadow var(--dur-fast) var(--ease-native);
+            }
+
+            input[type="text"]::placeholder {
+                color: var(--tg-theme-hint-color);
+            }
+
+            input[type="text"]:focus {
+                border-color: var(--tg-theme-button-color);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--tg-theme-button-color) 18%, transparent);
+            }
+
+            /* ---------- AI Filter toggle card ---------- */
+
+            .toggle-card {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 14px;
+                background-color: var(--card-bg);
+                border-radius: var(--radius-lg);
+                padding: 14px 16px;
+                margin-bottom: var(--gap-lg);
+                box-shadow: var(--shadow-card);
+            }
+
+            .toggle-card-text {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .toggle-card-title {
+                font-size: 15px;
+                font-weight: 600;
+                line-height: 1.3;
+            }
+
+            .toggle-card #ai-filter {
+                flex: 0 0 auto;
+            }
+
+            /* ---------- Keyword input group ---------- */
+
+            .input-group {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: var(--gap-md);
+            }
+
+            .input-group input[type="text"] {
+                flex: 1 1 auto;
+                min-width: 0;
+                margin-bottom: 0;
+            }
+
+            .btn-add-inline {
+                flex: 0 0 auto;
+                width: 46px;
+                height: 46px;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: var(--radius-sm);
+                background-color: var(--tg-theme-button-color);
+                color: var(--tg-theme-button-text-color);
+                font-size: 22px;
+                font-weight: 500;
+                line-height: 1;
+                box-shadow: 0 4px 14px color-mix(in srgb, var(--tg-theme-button-color) 35%, transparent);
+            }
+
+            .btn-add-inline svg {
+                display: block;
+            }
+
+            .btn-add-inline:active {
+                opacity: 0.75;
+                transform: scale(0.94);
+                box-shadow: 0 2px 8px color-mix(in srgb, var(--tg-theme-button-color) 30%, transparent);
+            }
+
+            /* ---------- Section label ---------- */
+
+            .section-label {
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: var(--tg-theme-hint-color);
+                margin: 4px 2px 10px 2px;
+            }
+
+            /* ---------- Reset all ---------- */
+
+            .reset-all-row {
+                display: flex;
+                justify-content: flex-start;
+                margin-top: 12px;
+            }
+
+            .btn-reset-all {
+                width: auto;
+                margin: 0;
+                padding: 10px 16px;
+                background-color: var(--accent-danger-bg);
+                color: var(--accent-danger);
+                border-radius: var(--radius-pill);
+                font-size: 14px;
+                font-weight: 600;
+                text-align: center;
+                box-shadow: none;
+                transition: transform var(--dur-fast) var(--ease-native), opacity var(--dur-fast) var(--ease-native);
+            }
+
+            @media (hover: hover) {
+                .btn-reset-all:hover {
+                    transform: translateY(-1px);
+                    box-shadow: 0 2px 8px rgba(255, 59, 48, 0.15);
+                    opacity: 0.9;
+                }
+            }
+
+            .btn-reset-all:active {
+                opacity: 0.6;
+                transform: scale(0.95);
+                box-shadow: none;
+            }
+
+            /* ---------- Keyword chips ---------- */
+
+            #keywords-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin: 10px 0 16px 0;
+            }
+
+            #keywords-list span {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background-color: var(--card-bg);
+                border: 1px solid var(--border-hairline);
+                padding: 6px 10px 6px 14px;
+                border-radius: var(--radius-pill);
+                font-size: 14px;
+                box-shadow: var(--shadow-card);
+                transition: transform var(--dur-fast) var(--ease-native), opacity var(--dur-fast) var(--ease-native);
+                animation: chipIn var(--dur-mid) var(--ease-spring);
+            }
+
+            @keyframes chipIn {
+                from { opacity: 0; transform: scale(0.7) translateY(4px); }
+                to { opacity: 1; transform: scale(1) translateY(0); }
+            }
+
+            #keywords-list span:active {
+                transform: scale(0.96);
+            }
+
+            #keywords-list button {
+                width: auto;
+                padding: 2px;
+                margin: 0;
+                background: transparent;
+                color: var(--tg-theme-hint-color);
+                font-size: 16px;
+                line-height: 1;
+                box-shadow: none;
+            }
+
+            #keywords-list button:active {
+                opacity: 0.5;
+                transform: scale(0.85);
+                color: var(--accent-danger);
+            }
+
+            #keywords-list em {
+                color: var(--tg-theme-hint-color);
+                font-size: 14px;
+                font-style: normal;
+            }
+
+            /* ---------- Summary cards ---------- */
+
+            .summary-card {
+                position: relative;
+                background-color: var(--card-bg);
+                border-radius: var(--radius-md);
+                padding: 14px 16px 14px 18px;
+                margin-bottom: 12px;
+                box-shadow: var(--shadow-card);
+                overflow: hidden;
+            }
+
+            .summary-card::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 4px;
+                background-color: var(--tg-theme-button-color);
+            }
+
+            .summary-card-title {
+                font-size: 15px;
+                font-weight: 700;
+                margin-bottom: 10px;
+                color: var(--tg-theme-text-color);
+            }
+
+            .tags-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .badge {
+                background-color: var(--tg-theme-secondary-bg-color);
+                color: var(--tg-theme-text-color);
+                padding: 6px 10px;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 500;
+                border: 1px solid var(--border-hairline);
+            }
+
+            .empty-text {
+                color: var(--tg-theme-hint-color);
+                font-size: 14px;
+                font-style: normal;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="main-screen">
+            <h1>Настройки парсера</h1>
+            <p>Выберите нужные настройки ниже</p>
+            <div class="main-list">
+                <button onclick="openScreen('regions-screen')"><span class="row-icon">🌍</span><span class="row-label">Выбрать ключевые регионы</span><span class="row-chevron">›</span></button>
+                <button onclick="openScreen('categories-screen')"><span class="row-icon">📂</span><span class="row-label">Выбрать категории</span><span class="row-chevron">›</span></button>
+                <button onclick="openScreen('keywords-screen')"><span class="row-icon">🔑</span><span class="row-label">Ключевые слова для поиска</span><span class="row-chevron">›</span></button>
+                <button onclick="openUserSettings()"><span class="row-icon">⚙️</span><span class="row-label">Мои настройки</span><span class="row-chevron">›</span></button>
+            </div>
+            <button class="btn-start" onclick="saveAndClose()">💾 Сохранить настройки</button>
         </div>
-        <button id="reset">
-          <svg><use href="#undo" /></svg>Сбросить<span> всё</span>
-        </button>
-      </div>
-      <div class="columns">
-        <div class="stack">
-          <section class="primary">
-            <button class="row" data-picker="locations">
-              <i
-                ><svg><use href="#pin" /></svg></i
-              >Регионы<span id="locationsValue">Вся Беларусь</span
-              ><svg><use href="#next" /></svg>
-            </button>
-            <div class="chips" id="locationsChips"></div>
-            <button class="row" data-picker="categories">
-              <i class="purple"
-                ><svg><use href="#grid" /></svg></i
-              >Категории<span id="categoriesValue">Все категории</span
-              ><svg><use href="#next" /></svg>
-            </button>
-            <div class="chips" id="categoriesChips"></div>
-            <div class="row price">
-              <i class="green"
-                ><svg><use href="#tag" /></svg></i
-              >Цена
-              <div class="range">
-                <label
-                  ><input
-                    type="number"
-                    id="min_price"
-                    placeholder="От"
-                    min="0"
-                    step="0.01"
-                    inputmode="decimal"
-                    aria-label="Цена от"
-                  />BYN</label
-                >–<label
-                  ><input
-                    type="number"
-                    id="max_price"
-                    placeholder="До"
-                    min="0"
-                    step="0.01"
-                    inputmode="decimal"
-                    aria-label="Цена до"
-                  />BYN</label
-                >
-              </div>
+
+        <div id="regions-screen" style="display: none;">
+            <button class='btn-back' onclick="openScreen('main-screen')">← Назад</button>
+            <h2>Регионы поиска</h2>
+
+            <div>
+                <label><input type="checkbox"> Вся Беларусь</label><br><br>
+
+                <details>
+                    <summary>Брестская область</summary>
+                    <div>
+                        <label><input type="checkbox"> Выбрать всю область</label><br>
+                        <label><input type='checkbox'> Барановичи</label><br>
+                        <label><input type='checkbox'> Белоозёрск</label><br>
+                        <label><input type='checkbox'> Береза</label><br>
+                        <label><input type='checkbox'> Брест</label><br>
+                        <label><input type='checkbox'> Брестский район</label><br>
+                        <label><input type='checkbox'> Высокое</label><br>
+                        <label><input type='checkbox'> Ганцевичи</label><br>
+                        <label><input type='checkbox'> Городище</label><br>
+                        <label><input type='checkbox'> Давид - Городок</label><br>
+                        <label><input type='checkbox'> Дрогичин</label><br>
+                        <label><input type='checkbox'> Другие города<span style="display:none">_31</span></label><br>
+                        <label><input type='checkbox'> Жабинка</label><br>
+                        <label><input type='checkbox'> Иваново</label><br>
+                        <label><input type='checkbox'> Ивацевичи</label><br>
+                        <label><input type='checkbox'> Каменец</label><br>
+                        <label><input type='checkbox'> Кобрин</label><br>
+                        <label><input type='checkbox'> Лунинец</label><br>
+                        <label><input type='checkbox'> Ляховичи</label><br>
+                        <label><input type='checkbox'> Малорита</label><br>
+                        <label><input type='checkbox'> Микашевичи</label><br>
+                        <label><input type='checkbox'> Пинск</label><br>
+                        <label><input type='checkbox'> Пружаны</label><br>
+                        <label><input type='checkbox'> Ружаны</label><br>
+                        <label><input type='checkbox'> Столин</label><br>
+                        <label><input type='checkbox'> Телеханы</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Гомельская область</summary>
+                    <div>
+                        <label><input type="checkbox"> Выбрать всю область</label><br>
+                        <label><input type='checkbox'> Большевик</label><br>
+                        <label><input type='checkbox'> Брагин</label><br>
+                        <label><input type='checkbox'> Буда-Кошелево</label><br>
+                        <label><input type='checkbox'> Василевичи</label><br>
+                        <label><input type='checkbox'> Ветка</label><br>
+                        <label><input type='checkbox'> Гомель</label><br>
+                        <label><input type='checkbox'> Гомельский район</label><br>
+                        <label><input type='checkbox'> Добруш</label><br>
+                        <label><input type='checkbox'> Другие города<span style="display:none">_32</span></label><br>
+                        <label><input type='checkbox'> Ельск</label><br>
+                        <label><input type='checkbox'> Житковичи</label><br>
+                        <label><input type='checkbox'> Жлобин</label><br>
+                        <label><input type='checkbox'> Калинковичи</label><br>
+                        <label><input type='checkbox'> Корма</label><br>
+                        <label><input type='checkbox'> Костюковка</label><br>
+                        <label><input type='checkbox'> Лельчицы</label><br>
+                        <label><input type='checkbox'> Лоев</label><br>
+                        <label><input type='checkbox'> Мозырь</label><br>
+                        <label><input type='checkbox'> Наровля</label><br>
+                        <label><input type='checkbox'> Октябрьский</label><br>
+                        <label><input type='checkbox'> Паричи</label><br>
+                        <label><input type='checkbox'> Петриков</label><br>
+                        <label><input type='checkbox'> Речица</label><br>
+                        <label><input type='checkbox'> Рогачев</label><br>
+                        <label><input type='checkbox'> Светлогорск</label><br>
+                        <label><input type='checkbox'> Тереховка</label><br>
+                        <label><input type='checkbox'> Туров</label><br>
+                        <label><input type='checkbox'> Уваровичи</label><br>
+                        <label><input type='checkbox'> Хойники</label><br>
+                        <label><input type='checkbox'> Чечерск</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Гродненская область</summary>
+                    <div>
+                        <label><input type="checkbox"> Выбрать всю область</label><br>
+                        <label><input type='checkbox'> Березовка</label><br>
+                        <label><input type='checkbox'> Берестовица</label><br>
+                        <label><input type='checkbox'> Большая Берестовица</label><br>
+                        <label><input type='checkbox'> Волковыск</label><br>
+                        <label><input type='checkbox'> Вороново</label><br>
+                        <label><input type='checkbox'> Гродненский район</label><br>
+                        <label><input type='checkbox'> Гродно</label><br>
+                        <label><input type='checkbox'> Другие города<span style="display:none">_33</span></label><br>
+                        <label><input type='checkbox'> Дятлово</label><br>
+                        <label><input type='checkbox'> Зельва</label><br>
+                        <label><input type='checkbox'> Ивье</label><br>
+                        <label><input type='checkbox'> Кореличи</label><br>
+                        <label><input type='checkbox'> Красносельский</label><br>
+                        <label><input type='checkbox'> Лида</label><br>
+                        <label><input type='checkbox'> Мир</label><br>
+                        <label><input type='checkbox'> Мосты</label><br>
+                        <label><input type='checkbox'> Новогрудок</label><br>
+                        <label><input type='checkbox'> Островец</label><br>
+                        <label><input type='checkbox'> Ошмяны</label><br>
+                        <label><input type='checkbox'> Радунь</label><br>
+                        <label><input type='checkbox'> Россь</label><br>
+                        <label><input type='checkbox'> Свислочь</label><br>
+                        <label><input type='checkbox'> Скидель</label><br>
+                        <label><input type='checkbox'> Слоним</label><br>
+                        <label><input type='checkbox'> Сморгонь</label><br>
+                        <label><input type='checkbox'> Щучин</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Могилевская область</summary>
+                    <div>
+                        <label><input type="checkbox"> Выбрать всю область</label><br>
+                        <label><input type='checkbox'> Белыничи</label><br>
+                        <label><input type='checkbox'> Бобруйск</label><br>
+                        <label><input type='checkbox'> Быхов</label><br>
+                        <label><input type='checkbox'> Глуск</label><br>
+                        <label><input type='checkbox'> Горки</label><br>
+                        <label><input type='checkbox'> Дрибин</label><br>
+                        <label><input type='checkbox'> Другие города<span style="display:none">_34</span></label><br>
+                        <label><input type='checkbox'> Елизово</label><br>
+                        <label><input type='checkbox'> Кировск</label><br>
+                        <label><input type='checkbox'> Климовичи</label><br>
+                        <label><input type='checkbox'> Кличев</label><br>
+                        <label><input type='checkbox'> Костюковичи</label><br>
+                        <label><input type='checkbox'> Краснополье</label><br>
+                        <label><input type='checkbox'> Кричев</label><br>
+                        <label><input type='checkbox'> Круглое</label><br>
+                        <label><input type='checkbox'> Могилев</label><br>
+                        <label><input type='checkbox'> Могилевский район</label><br>
+                        <label><input type='checkbox'> Мстиславль</label><br>
+                        <label><input type='checkbox'> Осиповичи</label><br>
+                        <label><input type='checkbox'> Славгород</label><br>
+                        <label><input type='checkbox'> Хотимск</label><br>
+                        <label><input type='checkbox'> Чаусы</label><br>
+                        <label><input type='checkbox'> Чериков</label><br>
+                        <label><input type='checkbox'> Шклов</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Минская область</summary>
+                    <div>
+                        <label><input type="checkbox"> Выбрать всю область</label><br>
+                        <label><input type='checkbox'> Березино</label><br>
+                        <label><input type='checkbox'> Борисов</label><br>
+                        <label><input type='checkbox'> Боровляны</label><br>
+                        <label><input type='checkbox'> Вилейка</label><br>
+                        <label><input type='checkbox'> Воложин</label><br>
+                        <label><input type='checkbox'> Городея</label><br>
+                        <label><input type='checkbox'> Дзержинск</label><br>
+                        <label><input type='checkbox'> Другие города<span style="display:none">_35</span></label><br>
+                        <label><input type='checkbox'> Ждановичи</label><br>
+                        <label><input type='checkbox'> Жодино</label><br>
+                        <label><input type='checkbox'> Заславль</label><br>
+                        <label><input type='checkbox'> Зеленый Бор</label><br>
+                        <label><input type='checkbox'> Ивенец</label><br>
+                        <label><input type='checkbox'> Клецк</label><br>
+                        <label><input type='checkbox'> Копыль</label><br>
+                        <label><input type='checkbox'> Крупки</label><br>
+                        <label><input type='checkbox'> Логойск</label><br>
+                        <label><input type='checkbox'> Любань</label><br>
+                        <label><input type='checkbox'> Марьина Горка</label><br>
+                        <label><input type='checkbox'> Мачулищи</label><br>
+                        <label><input type='checkbox'> Минский район</label><br>
+                        <label><input type='checkbox'> Молодечно</label><br>
+                        <label><input type='checkbox'> Мядель</label><br>
+                        <label><input type='checkbox'> Несвиж</label><br>
+                        <label><input type='checkbox'> Плещеницы</label><br>
+                        <label><input type='checkbox'> Радошковичи</label><br>
+                        <label><input type='checkbox'> Руденск</label><br>
+                        <label><input type='checkbox'> Слуцк</label><br>
+                        <label><input type='checkbox'> Смиловичи</label><br>
+                        <label><input type='checkbox'> Смолевичи</label><br>
+                        <label><input type='checkbox'> Солигорск</label><br>
+                        <label><input type='checkbox'> Старобин</label><br>
+                        <label><input type='checkbox'> Старые Дороги</label><br>
+                        <label><input type='checkbox'> Столбцы</label><br>
+                        <label><input type='checkbox'> Узда</label><br>
+                        <label><input type='checkbox'> Фаниполь</label><br>
+                        <label><input type='checkbox'> Червень</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Витебская область</summary>
+                    <div>
+                        <label><input type="checkbox"> Выбрать всю область</label><br>
+                        <label><input type='checkbox'> Барань</label><br>
+                        <label><input type='checkbox'> Бешенковичи</label><br>
+                        <label><input type='checkbox'> Браслав</label><br>
+                        <label><input type='checkbox'> Браславский район</label><br>
+                        <label><input type='checkbox'> Верхнедвинск</label><br>
+                        <label><input type='checkbox'> Ветрино</label><br>
+                        <label><input type='checkbox'> Витебск</label><br>
+                        <label><input type='checkbox'> Витебский район</label><br>
+                        <label><input type='checkbox'> Глубокое</label><br>
+                        <label><input type='checkbox'> Городок</label><br>
+                        <label><input type='checkbox'> Докшицы</label><br>
+                        <label><input type='checkbox'> Другие города<span style="display:none">_36</span></label><br>
+                        <label><input type='checkbox'> Дубровно</label><br>
+                        <label><input type='checkbox'> Коханово</label><br>
+                        <label><input type='checkbox'> Лепель</label><br>
+                        <label><input type='checkbox'> Лиозно</label><br>
+                        <label><input type='checkbox'> Миоры</label><br>
+                        <label><input type='checkbox'> Новолукомль</label><br>
+                        <label><input type='checkbox'> Новополоцк</label><br>
+                        <label><input type='checkbox'> Орша</label><br>
+                        <label><input type='checkbox'> Полоцк</label><br>
+                        <label><input type='checkbox'> Поставы</label><br>
+                        <label><input type='checkbox'> Россоны</label><br>
+                        <label><input type='checkbox'> Сенно</label><br>
+                        <label><input type='checkbox'> Толочин</label><br>
+                        <label><input type='checkbox'> Ушачи</label><br>
+                        <label><input type='checkbox'> Чашники</label><br>
+                        <label><input type='checkbox'> Шарковщина</label><br>
+                        <label><input type='checkbox'> Шумилино</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Минск</summary>
+                    <div>
+                        <label><input type="checkbox"> Выбрать все районы</label><br>
+                        <label><input type='checkbox'> Заводской район</label><br>
+                        <label><input type='checkbox'> Ленинский район</label><br>
+                        <label><input type='checkbox'> Московский район</label><br>
+                        <label><input type='checkbox'> Октябрьский район</label><br>
+                        <label><input type='checkbox'> Партизанский район</label><br>
+                        <label><input type='checkbox'> Первомайский район</label><br>
+                        <label><input type='checkbox'> Советский район</label><br>
+                        <label><input type='checkbox'> Фрунзенский район</label><br>
+                        <label><input type='checkbox'> Центральный район</label><br>
+                    </div>
+                </details>
             </div>
-          </section>
-          <section>
-            <h2>
-              <i
-                ><svg><use href="#search" /></svg></i
-              >Ключевые слова
-              <div class="segment">
-                <button data-mode="or" title="Любое из слов">ИЛИ</button
-                ><button data-mode="and" title="Все слова">И</button>
-              </div>
-            </h2>
-            <div class="entry">
-              <input
-                id="keywords"
-                maxlength="300"
-                placeholder="Введите слова через запятую"
-                aria-label="Ключевые слова"
-              /><button
-                data-add="keywords"
-                aria-label="Добавить ключевые слова"
-              >
-                <svg><use href="#plus" /></svg>
-              </button>
-            </div>
-            <div class="chips" id="keywordsChips"></div>
-            <label class="minus" for="exclude_words"
-              >Минус-слова<button id="minusHelp" aria-label="О минус-словах">
-                <svg><use href="#help" /></svg></button
-            ></label>
-            <div class="entry">
-              <input
-                id="exclude_words"
-                maxlength="300"
-                placeholder="Исключить слова из поиска"
-                aria-label="Минус-слова"
-              /><button
-                data-add="exclude_words"
-                aria-label="Добавить минус-слова"
-              >
-                <svg><use href="#plus" /></svg>
-              </button>
-            </div>
-            <div class="chips" id="exclude_wordsChips"></div>
-          </section>
-          <section class="extra">
-            <h2>
-              <i class="amber"
-                ><svg><use href="#filter" /></svg></i
-              >Дополнительные фильтры
-            </h2>
-            <label
-              >Только с указанным телефоном<input
-                type="checkbox"
-                role="switch"
-                id="phone_only"
-            /></label>
-            <label
-              >Минимальный рейтинг продавца<select id="min_rating">
-                <option value="0">Любой</option>
-                <option value="3">★ 3+</option>
-                <option value="3.5">★ 3,5+</option>
-                <option value="4">★ 4+</option>
-                <option value="4.5">★ 4,5+</option>
-                <option value="4.8">★ 4,8+</option>
-                <option value="5">★ 5</option>
-              </select></label
-            >
-            <label
-              >Дешевле рынка на
-              <div class="percent">
-                <input
-                  type="number"
-                  id="discount"
-                  min="0"
-                  max="99"
-                  inputmode="numeric"
-                  placeholder="0"
-                  aria-label="Минимальная скидка"
-                />%
-              </div></label
-            >
-          </section>
         </div>
-        <aside>
-          <section class="preview">
-            <h2>
-              <i
-                ><svg><use href="#plane" /></svg></i
-              >Пример уведомления
-            </h2>
-            <div class="chat">
-              <article>
-                <img src="phone.jpg" alt="Голубой iPhone 13 Pro" />
-                <div class="caption">
-                  <strong
-                    ><svg style="color: orange; fill: currentColor">
-                      <use href="#fire" />
-                    </svg>
-                    Новое объявление</strong
-                  ><b>iPhone 13 Pro 128 GB</b>
-                  <div class="cost">
-                    1 200 BYN <small>↓ 15% дешевле рынка</small>
-                  </div>
-                  <div class="market">
-                    <svg style="color: blue; fill: currentColor">
-                      <use href="#bars" />
-                    </svg>
-                    <b>Рынок:</b> медиана 1 410 BYN<br /><span
-                      >1 100–1 700 BYN · 27 объявлений</span
-                    >
-                  </div>
-                  <div>
-                    <svg style="color: gray; fill: currentColor">
-                      <use href="#call" />
-                    </svg>
-                    Телефон: <em>указан</em>
-                  </div>
-                  <div>
-                    <svg style="color: #3a92eb; fill: currentColor">
-                      <use href="#person" />
-                    </svg>
-                    Продавец:
-                    <svg style="color: #ffbc18; fill: currentColor">
-                      <use href="#star" />
-                    </svg>
-                    4.9 · 31 отзыв
-                  </div>
-                  <div>
-                    <svg style="color: #ed5562; fill: none">
-                      <use href="#pin" />
-                    </svg>
-                    Минск <time>12:45</time>
-                  </div>
+
+        <div id="categories-screen" style="display: none;">
+            <button class='btn-back' onclick="openScreen('main-screen')">← Назад</button>
+            <h2>Выбрать категории</h2>
+
+            <div>
+                <label><input type="checkbox">Искать по всем категориям</label><br><br>
+
+                <details>
+                    <summary>Недвижимость</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Гаражи и стоянки</label><br>
+                        <label><input type='checkbox'>Дома, дачи, коттеджи</label><br>
+                        <label><input type='checkbox'>Квартиры</label><br>
+                        <label><input type='checkbox'>Коммерческая недвижимость</label><br>
+                        <label><input type='checkbox'>Комнаты</label><br>
+                        <label><input type='checkbox'>Новостройки</label><br>
+                        <label><input type='checkbox'>Участки</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Путешествия</summary>
+                    <div>
+                        <label><input type='checkbox'>Путешествия</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Авто и запчасти</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Легковые авто</label><br>
+                        <label><input type='checkbox'>Запчасти</label><br>
+                        <label><input type='checkbox'>Грузовики и автобусы</label><br>
+                        <label><input type='checkbox'>Мототехника</label><br>
+                        <label><input type='checkbox'>Шины, диски</label><br>
+                        <label><input type='checkbox'>Аксессуары</label><br>
+                        <label><input type='checkbox'>Сельхозтехника</label><br>
+                        <label><input type='checkbox'>Спецтехника</label><br>
+                        <label><input type='checkbox'>Прицепы</label><br>
+                        <label><input type='checkbox'>Водный транспорт</label><br>
+                        <label><input type='checkbox'>Автокресла и бустеры</label><br>
+                        <label><input type='checkbox'>Инструмент, оборудование</label><br>
+                        <label><input type='checkbox'>Автохимия и автомасла</label><br>
+                        <label><input type='checkbox'>Услуги для авто</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Услуги</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Услуги для авто</label><br>
+                        <label><input type='checkbox'>Бытовые услуги</label><br>
+                        <label><input type='checkbox'>Компьютерные услуги, интернет</label><br>
+                        <label><input type='checkbox'>Ремонт техники и электроники</label><br>
+                        <label><input type='checkbox'>Красота</label><br>
+                        <label><input type='checkbox'>Здоровье</label><br>
+                        <label><input type='checkbox'>Няни и сиделки</label><br>
+                        <label><input type='checkbox'>Образовательные услуги</label><br>
+                        <label><input type='checkbox'>Грузоперевозки</label><br>
+                        <label><input type='checkbox'>Пассажирские перевозки</label><br>
+                        <label><input type='checkbox'>Услуги грузчиков</label><br>
+                        <label><input type='checkbox'>Услуги эвакуатора</label><br>
+                        <label><input type='checkbox'>Вывоз мусора</label><br>
+                        <label><input type='checkbox'>Полиграфия, наружная реклама</label><br>
+                        <label><input type='checkbox'>Строительные работы</label><br>
+                        <label><input type='checkbox'>Ремонт квартиры, дома</label><br>
+                        <label><input type='checkbox'>Ремонт, сборка, перетяжка мебели</label><br>
+                        <label><input type='checkbox'>Ремонт и пошив одежды</label><br>
+                        <label><input type='checkbox'>Сад, благоустройство</label><br>
+                        <label><input type='checkbox'>Услуги для животных</label><br>
+                        <label><input type='checkbox'>Услуги для торжеств</label><br>
+                        <label><input type='checkbox'>Фото и видеосъемка</label><br>
+                        <label><input type='checkbox'>Деловые услуги</label><br>
+                        <label><input type='checkbox'>Впечатления</label><br>
+                        <label><input type='checkbox'>Аренда и прокат</label><br>
+                        <label><input type='checkbox'>Аренда бань и беседок</label><br>
+                        <label><input type='checkbox'>Прочие услуги</label><br>
+                        <label><input type='checkbox'>Ритуальные товары и услуги</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Бытовая техника</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Техника для кухни</label><br>
+                        <label><input type='checkbox'>Крупная техника для кухни</label><br>
+                        <label><input type='checkbox'>Техника для уборки</label><br>
+                        <label><input type='checkbox'>Уход за одеждой, пошив</label><br>
+                        <label><input type='checkbox'>Климатическая техника</label><br>
+                        <label><input type='checkbox'>Техника для красоты и здоровья</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Компьютерная техника</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Ноутбуки</label><br>
+                        <label><input type='checkbox'>Компьютеры / системные блоки</label><br>
+                        <label><input type='checkbox'>Мониторы</label><br>
+                        <label><input type='checkbox'>Комплектующие</label><br>
+                        <label><input type='checkbox'>Оргтехника</label><br>
+                        <label><input type='checkbox'>Периферия и аксессуары</label><br>
+                        <label><input type='checkbox'>Сетевое оборудование</label><br>
+                        <label><input type='checkbox'>Прочие компьютерные товары</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Телефоны и планшеты</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Мобильные телефоны</label><br>
+                        <label><input type='checkbox'>Комплектующие для телефонов</label><br>
+                        <label><input type='checkbox'>Аксессуары для телефонов</label><br>
+                        <label><input type='checkbox'>Телефония и связь</label><br>
+                        <label><input type='checkbox'>Планшеты</label><br>
+                        <label><input type='checkbox'>Комплектующие для планшетов</label><br>
+                        <label><input type='checkbox'>Графические планшеты</label><br>
+                        <label><input type='checkbox'>Электронные книги</label><br>
+                        <label><input type='checkbox'>Умные часы и фитнес-браслеты</label><br>
+                        <label><input type='checkbox'>Аксессуары для планшетов, книг, часов</label><br>
+                        <label><input type='checkbox'>Наушники</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Электроника</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Аудиотехника</label><br>
+                        <label><input type='checkbox'>Наушники</label><br>
+                        <label><input type='checkbox'>ТВ и видеотехника</label><br>
+                        <label><input type='checkbox'>Фототехника и оптика</label><br>
+                        <label><input type='checkbox'>Игры и приставки</label><br>
+                        <label><input type='checkbox'>Безопасность и умный дом</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Женский гардероб</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Премиум одежда</label><br>
+                        <label><input type='checkbox'>Женская одежда</label><br>
+                        <label><input type='checkbox'>Женская обувь</label><br>
+                        <label><input type='checkbox'>Женские аксессуары</label><br>
+                        <label><input type='checkbox'>Ремонт и пошив одежды</label><br>
+                        <label><input type='checkbox'>Одежда для беременных</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Мужской гардероб</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Мужская одежда</label><br>
+                        <label><input type='checkbox'>Мужская обувь</label><br>
+                        <label><input type='checkbox'>Мужские аксессуары</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Красота и здоровье</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Декоративная косметика</label><br>
+                        <label><input type='checkbox'>Уходовая косметика</label><br>
+                        <label><input type='checkbox'>Парфюмерия</label><br>
+                        <label><input type='checkbox'>Маникюр, педикюр</label><br>
+                        <label><input type='checkbox'>Средства для волос</label><br>
+                        <label><input type='checkbox'>Средства гигиены, депиляция</label><br>
+                        <label><input type='checkbox'>Ресницы и брови, татуаж</label><br>
+                        <label><input type='checkbox'>Косметические аксессуары</label><br>
+                        <label><input type='checkbox'>Медицинские товары</label><br>
+                        <label><input type='checkbox'>Техника для красоты и здоровья</label><br>
+                        <label><input type='checkbox'>Услуги: красота</label><br>
+                        <label><input type='checkbox'>Услуги: здоровье</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Всё для детей и мам</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Одежда до 1 года</label><br>
+                        <label><input type='checkbox'>Одежда для девочек</label><br>
+                        <label><input type='checkbox'>Одежда для мальчиков</label><br>
+                        <label><input type='checkbox'>Аксессуары для детей</label><br>
+                        <label><input type='checkbox'>Детская обувь</label><br>
+                        <label><input type='checkbox'>Ходунки, шезлонги, качели</label><br>
+                        <label><input type='checkbox'>Коляски</label><br>
+                        <label><input type='checkbox'>Автокресла и бустеры</label><br>
+                        <label><input type='checkbox'>Кормление и уход</label><br>
+                        <label><input type='checkbox'>Текстиль для детей</label><br>
+                        <label><input type='checkbox'>Сумки-кенгуру и слинги</label><br>
+                        <label><input type='checkbox'>Игрушки и книги</label><br>
+                        <label><input type='checkbox'>Детский транспорт</label><br>
+                        <label><input type='checkbox'>Товары для мам</label><br>
+                        <label><input type='checkbox'>Одежда для беременных</label><br>
+                        <label><input type='checkbox'>Прочие товары для детей</label><br>
+                        <label><input type='checkbox'>Детская мебель</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Мебель</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Банкетки, пуфики</label><br>
+                        <label><input type='checkbox'>Вешалки, прихожие</label><br>
+                        <label><input type='checkbox'>Детская мебель</label><br>
+                        <label><input type='checkbox'>Комоды</label><br>
+                        <label><input type='checkbox'>Кровати, матрасы</label><br>
+                        <label><input type='checkbox'>Кухни</label><br>
+                        <label><input type='checkbox'>Кухонные уголки</label><br>
+                        <label><input type='checkbox'>Мягкая мебель</label><br>
+                        <label><input type='checkbox'>Полки, стеллажи, шкафчики</label><br>
+                        <label><input type='checkbox'>Спальные гарнитуры</label><br>
+                        <label><input type='checkbox'>Стенки, секции, модули</label><br>
+                        <label><input type='checkbox'>Столы и обеденные группы</label><br>
+                        <label><input type='checkbox'>Стулья</label><br>
+                        <label><input type='checkbox'>Тумбы, буфеты</label><br>
+                        <label><input type='checkbox'>Шкафы</label><br>
+                        <label><input type='checkbox'>Мебельная фурнитура и составляющие</label><br>
+                        <label><input type='checkbox'>Прочая мебель</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Все для дома</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Предметы интерьера, зеркала</label><br>
+                        <label><input type='checkbox'>Шторы, жалюзи, карнизы</label><br>
+                        <label><input type='checkbox'>Текстиль и ковры</label><br>
+                        <label><input type='checkbox'>Освещение</label><br>
+                        <label><input type='checkbox'>Хозяйственные товары</label><br>
+                        <label><input type='checkbox'>Посуда и кухонные аксессуары</label><br>
+                        <label><input type='checkbox'>Комнатные растения</label><br>
+                        <label><input type='checkbox'>Бытовые услуги</label><br>
+                        <label><input type='checkbox'>Ремонт, сборка, перетяжка мебели</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Ремонт и стройка</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Строительный инструмент</label><br>
+                        <label><input type='checkbox'>Строительное оборудование</label><br>
+                        <label><input type='checkbox'>Сантехника и отопление</label><br>
+                        <label><input type='checkbox'>Стройматериалы</label><br>
+                        <label><input type='checkbox'>Отделочные материалы</label><br>
+                        <label><input type='checkbox'>Окна и двери</label><br>
+                        <label><input type='checkbox'>Дома, срубы и сооружения</label><br>
+                        <label><input type='checkbox'>Ворота, заборы</label><br>
+                        <label><input type='checkbox'>Электроснабжение</label><br>
+                        <label><input type='checkbox'>Средства индивидуальной защиты</label><br>
+                        <label><input type='checkbox'>Строительные работы</label><br>
+                        <label><input type='checkbox'>Ремонт квартиры, дома</label><br>
+                        <label><input type='checkbox'>Прочее для ремонта и стройки</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Сад и огород</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Садовая мебель и бассейны</label><br>
+                        <label><input type='checkbox'>Мангалы, аксессуары, топливо</label><br>
+                        <label><input type='checkbox'>Мотоблоки и культиваторы</label><br>
+                        <label><input type='checkbox'>Садовая техника</label><br>
+                        <label><input type='checkbox'>Садовый инвентарь</label><br>
+                        <label><input type='checkbox'>Теплицы и парники</label><br>
+                        <label><input type='checkbox'>Растения, рассада и семена</label><br>
+                        <label><input type='checkbox'>Удобрения и агрохимия</label><br>
+                        <label><input type='checkbox'>Все для пчеловода</label><br>
+                        <label><input type='checkbox'>Бани, хозблоки, санузлы</label><br>
+                        <label><input type='checkbox'>Прочее для сада и огорода</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Хобби, спорт и туризм</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>CD, DVD, пластинки</label><br>
+                        <label><input type='checkbox'>Антиквариат и коллекции</label><br>
+                        <label><input type='checkbox'>Билеты</label><br>
+                        <label><input type='checkbox'>Книги и журналы</label><br>
+                        <label><input type='checkbox'>Металлоискатели</label><br>
+                        <label><input type='checkbox'>Музыкальные инструменты</label><br>
+                        <label><input type='checkbox'>Настольные игры и пазлы</label><br>
+                        <label><input type='checkbox'>Охота и рыбалка</label><br>
+                        <label><input type='checkbox'>Туристические товары</label><br>
+                        <label><input type='checkbox'>Радиоуправляемые модели</label><br>
+                        <label><input type='checkbox'>Рукоделие</label><br>
+                        <label><input type='checkbox'>Спорттовары</label><br>
+                        <label><input type='checkbox'>Велосипеды</label><br>
+                        <label><input type='checkbox'>Электротранспорт</label><br>
+                        <label><input type='checkbox'>Туристические услуги</label><br>
+                        <label><input type='checkbox'>Прочее в Хобби, спорт и туризм</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Свадьба и праздники</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Свадебные платья</label><br>
+                        <label><input type='checkbox'>Свадебные костюмы</label><br>
+                        <label><input type='checkbox'>Свадебная обувь</label><br>
+                        <label><input type='checkbox'>Свадебные аксессуары</label><br>
+                        <label><input type='checkbox'>Подарки и праздничные товары</label><br>
+                        <label><input type='checkbox'>Карнавальные костюмы</label><br>
+                        <label><input type='checkbox'>Услуги для торжеств</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Животные</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Питомцы в дар</label><br>
+                        <label><input type='checkbox'>Домашние питомцы</label><br>
+                        <label><input type='checkbox'>Сельхоз животные</label><br>
+                        <label><input type='checkbox'>Товары для животных</label><br>
+                        <label><input type='checkbox'>Вязка животных</label><br>
+                        <label><input type='checkbox'>Услуги для животных</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Готовый бизнес и оборудование</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Готовый бизнес</label><br>
+                        <label><input type='checkbox'>Оборудование для бизнеса</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Работа</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Вакансии</label><br>
+                        <label><input type='checkbox'>Резюме</label><br>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Прочее</summary>
+                    <div>
+                        <label><input type='checkbox'>Все</label><br>
+                        <label><input type='checkbox'>Бюро находок</label><br>
+                        <label><input type='checkbox'>Кальяны</label><br>
+                        <label><input type='checkbox'>Канцелярские товары</label><br>
+                        <label><input type='checkbox'>Продукты питания</label><br>
+                        <label><input type='checkbox'>Ритуальные товары и услуги</label><br>
+                        <label><input type='checkbox'>Электронные парогенераторы</label><br>
+                        <label><input type='checkbox'>Спрос</label><br>
+                        <label><input type='checkbox'>Все остальное</label><br>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <div id="keywords-screen" style="display: none;">
+            <button class="btn-back" onclick="openScreen('main-screen')">← Назад</button>
+            <h2>Ключевые слова</h2>
+
+            <!--<div class="toggle-card">
+                <div class="toggle-card-text">
+                    <div class="toggle-card-title">Использовать ИИ-фильтр</div>
                 </div>
-              </article>
-              <div class="mock">Открыть на Куфаре ↗</div>
+                <input id="ai-filter" type="checkbox" checked aria-label="Использовать ИИ-фильтр">
+            </div>-->
+
+            <div class="input-group">
+                <input id="keywords-input" type="text" placeholder="Ключевые слова через запятую..." onkeydown="if (event.key === 'Enter') { event.preventDefault(); saveKeywords(); }">
+                <button class="btn-add-inline" onclick="saveKeywords()" aria-label="Добавить ключевое слово">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M9 2V16M2 9H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
             </div>
-          </section>
-          <button id="save" class="action">
-            <svg><use href="#ok" /></svg>Сохранить настройки
-          </button>
-        </aside>
-      </div>
-    </main>
-    <dialog>
-      <div class="dialogHead">
-        <h2 id="title"></h2>
-        <button id="close" aria-label="Закрыть">×</button>
-      </div>
-      <input type="search" id="find" aria-label="Поиск" />
-      <div id="content"></div>
-      <a id="source" href="kufar-radar.zip" download hidden
-        >Скачать проект (.zip)</a
-      ><button class="action" id="apply">Готово</button>
-    </dialog>
-    <div role="status" id="toast" hidden></div>
-  </body>
+
+            <div class="section-label">СПИСОК КЛЮЧЕВЫХ СЛОВ (<span id="keywords-count">0</span>)</div>
+
+            <div id="keywords-list">
+                <em>Ключевых слов пока нет</em>
+            </div>
+
+            <div class="reset-all-row">
+                <button class="btn-reset-all" onclick="resetKeywords()">Сбросить ключевые слова</button>
+            </div>
+        </div>
+
+        <div id="usersettings-screen" style="display: none">
+            <button class='btn-back' onclick="openScreen('main-screen')">← Назад</button>
+            <h2>Мои текущие настройки</h2>
+
+            <div class="summary-card">
+                <div class="summary-card-title">🌍 Регионы</div>
+                <div id="summary-regions" class="tags-container">
+                    <em class="empty-text">Ничего не выбрано</em>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-card-title">📂 Категории</div>
+                <div id="summary-categories" class="tags-container">
+                    <em class="empty-text">Ничего не выбрано</em>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-card-title">🔑 Ключевые слова</div>
+                <div id="summary-keywords" class="tags-container">
+                    <em class="empty-text">Не заданы</em>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const tg = window.Telegram.WebApp;
+
+            tg.ready();
+            tg.expand();
+
+            function setCloudItem(key, value) {
+                return new Promise((resolve, reject) => {
+                    tg.CloudStorage.setItem(key, value, (error, success) => {
+                        if (error) reject(error);
+                        else resolve(success);
+                    });
+                });
+            }
+
+            function getCloudItem(key) {
+                return new Promise((resolve, reject) => {
+                    tg.CloudStorage.getItem(key, (error, success) => {
+                        if (error) reject(error);
+                        else resolve(success);
+                    });
+                });
+            }
+
+            async function saveAndClose() {
+                saveCurrentState().catch(e => console.error("Ошибка CloudStorage:", e));
+
+                const DATA = {
+                    action: 'save-settings',
+                    regions: getSelectedRegions(),
+                    categories: getSelectedCategories(),
+                    keywords: keywords,
+                };
+
+                tg.sendData(JSON.stringify(DATA));
+            }
+
+            async function loadSavedState() {
+                const rawData = await getCloudItem('kufar_app_state');
+
+                if (!rawData) return;
+
+                const state = JSON.parse(rawData);
+
+                if (Array.isArray(state.keywords)) {
+                    keywords = state.keywords;
+                    renderKeywords();
+                }
+
+                //if (typeof state.aiFilter === 'boolean') {
+                    //document.getElementById('ai-filter').checked = state.aiFilter;
+                //}
+
+                if (Array.isArray(state.regions)) {
+                    restoreCheckboxes('regions-screen', state.regions); 
+                }
+
+                if (Array.isArray(state.categories)) {
+                    restoreCheckboxes('categories-screen', state.categories);
+                }
+            }
+
+            function restoreCheckboxes(conteinerId, savedList) {
+                if (!savedList || !Array.isArray(savedList)) return;
+
+                const container = document.getElementById(conteinerId);
+
+                const topCb = container.querySelector('div > label > input[type="checkbox"]');
+                if (topCb) {
+                    const topText = topCb.parentElement.textContent.trim();
+                    if (savedList.includes(topText)) {
+                        topCb.checked = true;
+                        topCb.dispatchEvent(new Event('change'));
+                        return;
+                    }
+                }
+
+                const detailsBlock = container.querySelectorAll('details');
+                detailsBlock.forEach(details => {
+                    const summaryText = details.querySelector('summary').textContent.trim();
+                    const allCb = details.querySelectorAll('input[type="checkbox"]');
+                    const masterCb = allCb[0];
+
+                    if (savedList.includes(summaryText)) {
+                        if (masterCb) {
+                            masterCb.checked = true;
+                            masterCb.dispatchEvent(new Event('change'));
+                        }
+                    } else {
+                        const subCb = Array.from(allCb).slice(1);
+
+                        subCb.forEach(cb => {
+                            const tetxCb = cb.parentElement.textContent.trim();
+                            if (savedList.includes(tetxCb)) {
+                                cb.checked = true;
+                                cb.dispatchEvent(new Event('change'));
+                            }
+                        });
+                    }
+                });
+            }
+
+            async function saveCurrentState() {
+                const currentRegions = getSelectedRegions();
+                const currentCategories = getSelectedCategories();
+                //const currentAiFilter = document.getElementById('ai-filter').checked;
+
+                const dataToSend = {
+                    regions: currentRegions,
+                    categories: currentCategories,
+                    keywords: keywords,
+                };
+
+                try {
+                    await setCloudItem('kufar_app_state', JSON.stringify(dataToSend));
+                } catch (e) { 
+                    console.error("Не удалось сохранить в CloudStorage:", e);
+                }
+            }
+
+            function openScreen(screenId) {
+                saveCurrentState().catch(e => console.error("Ошибка автосохранения:", e));
+
+                document.getElementById('main-screen').style.display = 'none';
+                document.getElementById('regions-screen').style.display = 'none';
+                document.getElementById('categories-screen').style.display = 'none';
+                document.getElementById('keywords-screen').style.display = 'none';
+                document.getElementById('usersettings-screen').style.display = 'none';
+
+                document.getElementById(screenId).style.display = 'block';
+            }
+
+            let keywords = [];
+
+            async function saveKeywords() {
+                const input = document.getElementById('keywords-input');
+                const text = input.value.trim();
+
+                if (text === '') return;
+
+                const newWords = text.split(',');
+                newWords.forEach(word => {
+                    const cleanWord = word.trim();
+
+                    if (cleanWord !== '' && !keywords.includes(cleanWord)) {
+                        keywords.push(cleanWord);
+                    }
+                });
+
+                input.value = '';
+                renderKeywords();
+                await saveCurrentState();
+            }
+
+            function renderKeywords() {
+                const container = document.getElementById('keywords-list');
+                const countEl = document.getElementById('keywords-count');
+                if (countEl) countEl.textContent = keywords.length;
+
+                if (keywords.length === 0) {
+                    container.innerHTML = '<em>Ключевых слов пока нет</em>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                keywords.forEach((word, index) => {
+                    container.innerHTML += `
+                        <span>
+                            ${word}
+                            <button onclick='removeKeyword(${index})' aria-label="Удалить ключевое слово">×</button>
+                        </span>
+                    `;
+                });
+            }
+
+            async function removeKeyword(index) {
+                keywords.splice(index, 1);
+                renderKeywords();
+                await saveCurrentState();
+            }
+
+            async function resetKeywords() {
+                keywords = [];
+                renderKeywords();
+                await saveCurrentState();
+            }
+
+            function initRegionCheckboxes() {
+                const countryCheckbox = document.querySelector('#regions-screen > div > label > input[type="checkbox"]');
+                const regionBlocks = document.querySelectorAll('#regions-screen details');
+
+                let allRegionAndCityCheckboxes = [];
+
+                regionBlocks.forEach(details => {
+                    const checkboxes = details.querySelectorAll('input[type="checkbox"]');
+                    const masterCheckbox = checkboxes[0];
+                    const cityCheckboxes = Array.from(checkboxes).slice(1);
+                    masterCheckbox.addEventListener('change', () => {
+                        cityCheckboxes.forEach(cityCb => {
+                            cityCb.checked = masterCheckbox.checked;
+                        });
+                        updateCountryCheckbox();
+                    });
+                    cityCheckboxes.forEach(cityCb => {
+                        cityCb.addEventListener('change', () => {
+                            const areAllCitiesChecked = cityCheckboxes.every(cb => cb.checked);
+                            masterCheckbox.checked = areAllCitiesChecked;
+                            updateCountryCheckbox();
+                        });
+                    });
+                    allRegionAndCityCheckboxes.push(masterCheckbox, ...cityCheckboxes);
+                });
+                if (countryCheckbox) {
+                    countryCheckbox.addEventListener('change', () => {
+                        allRegionAndCityCheckboxes.forEach(cb => {
+                            cb.checked = countryCheckbox.checked;
+                        });
+                    });
+                }
+                function updateCountryCheckbox() {
+                    if (!countryCheckbox) return;
+                    const isEverythingChecked = allRegionAndCityCheckboxes.every(cb => cb.checked);
+                    countryCheckbox.checked = isEverythingChecked;
+                }
+            }
+
+            function initCategoryCheckboxes() {
+                const allCategoriesCheckboxes = document.querySelector('#categories-screen > div > label > input[type="checkbox"]');
+                const categoryBlocks = document.querySelectorAll('#categories-screen details');
+
+                let allCategoryCheckbox = [];
+
+                categoryBlocks.forEach(details => {
+                    const checkboxes = details.querySelectorAll('input[type="checkbox"]');
+                    const masterCheckbox = checkboxes[0];
+                    const categoriesCheckboxes = Array.from(checkboxes).slice(1);
+                    masterCheckbox.addEventListener('change', () => {
+                        categoriesCheckboxes.forEach(ccb => {
+                            ccb.checked = masterCheckbox.checked;
+                        });
+                        updateCategoryCheckbox();
+                    });
+
+                    categoriesCheckboxes.forEach(ccb => {
+                        ccb.addEventListener('change', () => {
+                            const areAllcategoriesChecked = categoriesCheckboxes.every(cb => cb.checked);
+                            masterCheckbox.checked = areAllcategoriesChecked;
+                            updateCategoryCheckbox();
+                        });
+                    });
+
+                    allCategoryCheckbox.push(masterCheckbox, ...categoriesCheckboxes);
+                });
+
+                if (allCategoriesCheckboxes) {
+                    allCategoriesCheckboxes.addEventListener('change', () => {
+                        allCategoryCheckbox.forEach(ccb => {
+                            ccb.checked = allCategoriesCheckboxes.checked;
+                        });
+                    });
+                }
+                
+                function updateCategoryCheckbox() {
+                    if (!allCategoriesCheckboxes) return;
+                    const isEverythingChecked = allCategoryCheckbox.every(cb => cb.checked);
+                    allCategoriesCheckboxes.checked = isEverythingChecked;
+                }
+            }
+
+            function getSelectedRegions() {
+                const countryCb = document.querySelector('#regions-screen div > label > input[type="checkbox"]');
+                if (countryCb && countryCb.checked) {
+                    return ['Вся Беларусь'];
+                }
+
+                const selected = [];
+                const regionsBlock = document.querySelectorAll('#regions-screen details');
+
+                regionsBlock.forEach(details => {
+                    const allOblCheckbox = details.querySelectorAll('input[type="checkbox"]');
+                    const masterCheckbox = allOblCheckbox[0];
+                    const regionName = details.querySelector('summary').textContent.trim();
+
+                    if (masterCheckbox && masterCheckbox.checked) {
+                        selected.push(regionName);
+                    } else {
+                        Array.from(allOblCheckbox).slice(1).forEach(cb => {
+                            if (cb && cb.checked) {
+                                selected.push(cb.parentElement.textContent.trim());
+                            }
+                        });
+                    }
+                });
+
+                return selected;
+            }
+
+            function getSelectedCategories() {
+                const allCategoriesCb = document.querySelector('#categories-screen > div > label > input[type="checkbox"]');
+                if (allCategoriesCb && allCategoriesCb.checked) {
+                    return [];
+                }
+
+                const selected = [];
+                const categoryBlocks = document.querySelectorAll('#categories-screen details');
+
+                categoryBlocks.forEach(details => {
+                    const checkboxes = details.querySelectorAll('input[type="checkbox"]');
+                    const masterCb = checkboxes[0]; 
+                    const subCheckboxes = Array.from(checkboxes).slice(1);
+
+                    if (masterCb && masterCb.checked) {
+                        subCheckboxes.forEach(cb => {
+                            const text = cb.parentElement.textContent.trim();
+                            if (text && !selected.includes(text)) {
+                                selected.push(text);
+                            }
+                        });
+                    } else {
+                        subCheckboxes.forEach(cb => {
+                            if (cb.checked) {
+                                const text = cb.parentElement.textContent.trim();
+                                if (text && !selected.includes(text)) {
+                                    selected.push(text);
+                                }
+                            }
+                        });
+                    }
+                });
+
+                return selected;
+            }
+
+            function renderSummary() {
+                const regions = getSelectedRegions();
+                const regionsContainer = document.getElementById('summary-regions');
+    
+                if (regions.length > 0) {
+                    const displayRegions = regions.map(item => item.replace(/_\d+$/, ''));
+                    regionsContainer.innerHTML = displayRegions.map(item => `<span class="badge">${item}</span>`).join('');
+                } else {
+                     regionsContainer.innerHTML = '<em class="empty-text">Ничего не выбрано</em>';
+                }
+
+                const categories = getSelectedCategories();
+                const categoriesContainer = document.getElementById('summary-categories');
+
+                if (categories.length > 0) {
+                    categoriesContainer.innerHTML = categories.map(item => `<span class="badge">${item}</span>`).join('');
+                } else {
+                    categoriesContainer.innerHTML = '<em class="empty-text">Ничего не выбрано</em>';
+                }
+
+                const keywordsContainer = document.getElementById('summary-keywords');
+                if (keywords.length > 0) {
+                    keywordsContainer.innerHTML = keywords.map(word => `<span class="badge">${word}</span>`).join('');
+                } else {
+                    keywordsContainer.innerHTML = '<em class="empty-text">Не заданы</em>';
+                }
+            }
+
+            function openUserSettings() {
+                renderSummary();
+                openScreen('usersettings-screen');
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                initCategoryCheckboxes();
+                initRegionCheckboxes();
+                loadSavedState();
+            });
+        </script>
+    </body>
 </html>
